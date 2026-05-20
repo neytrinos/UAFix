@@ -1,0 +1,98 @@
+{
+  "name": "sentinelx",
+  "displayName": "SentinelX",
+  "description": "C/C++ buffer overflow and vulnerability detector powered by SentinelX",
+  "version": "0.1.0",
+  "publisher": "sentinelx",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Linters"],
+  "keywords": ["c", "c++", "security", "buffer overflow", "static analysis"],
+  "activationEvents": [
+    "onLanguage:c",
+    "onLanguage:cpp"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "sentinelx.analyzeFile",
+        "title": "SentinelX: Analyze Current File",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "sentinelx.analyzeWorkspace",
+        "title": "SentinelX: Analyze Workspace"
+      },
+      {
+        "command": "sentinelx.clearDiagnostics",
+        "title": "SentinelX: Clear Diagnostics"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "sentinelx.analyzeFile",
+        "key": "ctrl+shift+s",
+        "mac": "cmd+shift+s",
+        "when": "editorFocus && editorLangId =~ /^c(pp)?$/"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "sentinelx.analyzeFile",
+          "when": "editorLangId =~ /^c(pp)?$/",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "sentinelx.analyzeFile",
+          "when": "editorLangId =~ /^c(pp)?$/",
+          "group": "1_modification"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "SentinelX",
+      "properties": {
+        "sentinelx.binaryPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the SentinelX binary. If empty, looks for build/SentinelX in the workspace root."
+        },
+        "sentinelx.analyzeOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically analyze C/C++ files when saved."
+        },
+        "sentinelx.severityThreshold": {
+          "type": "string",
+          "enum": ["INFO", "WARNING", "HIGH", "CRITICAL"],
+          "default": "WARNING",
+          "description": "Minimum severity level to display in the Problems panel."
+        },
+        "sentinelx.verbose": {
+          "type": "boolean",
+          "default": false,
+          "description": "Include INFO-level findings in results."
+        },
+        "sentinelx.analyzeWholeWorkspaceOnSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Analyze the entire workspace instead of just the saved file."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "npm run compile && vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "@types/node": "^18.0.0",
+    "typescript": "^5.4.0",
+    "@vscode/vsce": "^2.24.0"
+  }
+}

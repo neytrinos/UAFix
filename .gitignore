@@ -1,0 +1,28 @@
+# C++ build artifacts
+build/
+*.o
+*.a
+*.so
+*.dylib
+
+# Test binaries
+test/test_callsites
+test/test_arithmetic
+test/test_stack
+
+# Go build artifacts
+server/bin/
+server/sentinelx-server
+
+# VS Code extension build
+vscode-extension/node_modules/
+vscode-extension/out/
+vscode-extension/*.vsix
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+
+# LIEF submodule build cache
+LIEF/build/
